@@ -1,0 +1,94 @@
+{
+  "workflow_name": "FootStats Football Statistics Media Engine",
+  "workflow_description": "A multi-agent content pipeline that fetches football statistics, generates viral Instagram carousel content, produces visual specifications, handles publishing, and analyzes post performance.",
+  "nodes": [
+    {
+      "id": "input_node",
+      "type": "Input",
+      "label": "Generate Batch Request",
+      "nodeCategory": "input"
+    },
+    {
+      "id": "content_pipeline_manager",
+      "type": "Agent",
+      "label": "Content Pipeline Manager",
+      "nodeCategory": "agent",
+      "agent_id": "6999a57b88f9f4bb6b8e2205",
+      "provider": "openai",
+      "model": "gpt-4.1",
+      "is_manager": true,
+      "managed_agents": [
+        "6999a55d7516db2737c61f30",
+        "6999a55e7516db2737c61f32",
+        "6999a55e7516db2737c61f34"
+      ]
+    },
+    {
+      "id": "data_insight_agent",
+      "type": "Agent",
+      "label": "Data & Insight Agent",
+      "nodeCategory": "agent",
+      "agent_id": "6999a55d7516db2737c61f30",
+      "provider": "perplexity",
+      "model": "sonar-pro",
+      "is_sub_agent": true
+    },
+    {
+      "id": "story_engine_agent",
+      "type": "Agent",
+      "label": "Story Engine Agent",
+      "nodeCategory": "agent",
+      "agent_id": "6999a55e7516db2737c61f32",
+      "provider": "openai",
+      "model": "gpt-4.1",
+      "is_sub_agent": true
+    },
+    {
+      "id": "visual_spec_agent",
+      "type": "Agent",
+      "label": "Visual Spec Agent",
+      "nodeCategory": "agent",
+      "agent_id": "6999a55e7516db2737c61f34",
+      "provider": "openai",
+      "model": "gpt-4.1",
+      "is_sub_agent": true
+    },
+    {
+      "id": "publication_agent",
+      "type": "Agent",
+      "label": "Publication Agent",
+      "nodeCategory": "agent",
+      "agent_id": "6999a59f88f9f4bb6b8e2221",
+      "provider": "openai",
+      "model": "gpt-4.1"
+    },
+    {
+      "id": "analytics_agent",
+      "type": "Agent",
+      "label": "Analytics Agent",
+      "nodeCategory": "agent",
+      "agent_id": "6999a59f0dd6924b84cc11ff",
+      "provider": "openai",
+      "model": "gpt-4.1",
+      "scheduled": true,
+      "schedule_id": "6999a5b5399dfadeac37ed28",
+      "cron_expression": "0 8 * * *",
+      "timezone": "UTC"
+    },
+    {
+      "id": "output_node",
+      "type": "Output",
+      "label": "Output",
+      "nodeCategory": "end"
+    }
+  ],
+  "edges": [
+    { "source": "input_node", "target": "content_pipeline_manager" },
+    { "source": "content_pipeline_manager", "target": "data_insight_agent" },
+    { "source": "content_pipeline_manager", "target": "story_engine_agent" },
+    { "source": "content_pipeline_manager", "target": "visual_spec_agent" },
+    { "source": "content_pipeline_manager", "target": "publication_agent" },
+    { "source": "publication_agent", "target": "output_node" },
+    { "source": "analytics_agent", "target": "output_node" }
+  ]
+}

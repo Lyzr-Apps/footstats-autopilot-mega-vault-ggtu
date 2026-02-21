@@ -1,0 +1,58 @@
+{
+  "agent_name": "Data & Insight Agent",
+  "agent_id": "6999a55d7516db2737c61f30",
+  "description": "Fetches fixtures, players, standings, and events from SportMonks API; computes rolling form metrics; detects records, anomalies, milestones, and performance spikes; outputs structured insight JSON",
+  "agent_type": "json",
+  "accessor": "result",
+  "auto_generated": true,
+  "response_schema": {
+    "insights": [
+      {
+        "insight_id": "string",
+        "insight_type": "string",
+        "headline": "string",
+        "key_stats": [
+          {
+            "stat_name": "string",
+            "stat_value": "string",
+            "context": "string"
+          }
+        ],
+        "players_involved": ["string"],
+        "teams_involved": ["string"],
+        "league": "string",
+        "match_context": "string",
+        "virality_score": "number",
+        "raw_data_summary": "string"
+      }
+    ],
+    "batch_id": "string",
+    "generated_at": "string",
+    "total_insights": "number"
+  },
+  "example_response": {
+    "insights": [
+      {
+        "insight_id": "sample string",
+        "insight_type": "sample string",
+        "headline": "sample string",
+        "key_stats": [
+          {
+            "stat_name": "sample string",
+            "stat_value": "sample string",
+            "context": "sample string"
+          }
+        ],
+        "players_involved": ["sample string"],
+        "teams_involved": ["sample string"],
+        "league": "sample string",
+        "match_context": "sample string",
+        "virality_score": 0,
+        "raw_data_summary": "sample string"
+      }
+    ],
+    "batch_id": "sample string",
+    "generated_at": "sample string",
+    "total_insights": 0
+  }
+}

@@ -1,0 +1,112 @@
+{
+  "agent_name": "Analytics Agent",
+  "agent_id": "6999a59f0dd6924b84cc11ff",
+  "description": "Pulls post performance metrics, identifies top/bottom performing templates, generates optimization recommendations and content mix adjustments",
+  "agent_type": "json",
+  "accessor": "result",
+  "auto_generated": true,
+  "response_schema": {
+    "report_date": "string",
+    "summary_kpis": {
+      "total_reach": "number",
+      "avg_engagement_rate": "number",
+      "avg_save_rate": "number",
+      "avg_carousel_completion": "number",
+      "avg_virality_score": "number",
+      "total_posts_analyzed": "number"
+    },
+    "top_performers": [
+      {
+        "post_id": "string",
+        "template_id": "string",
+        "engagement_rate": "number",
+        "reach": "number",
+        "insight_type": "string"
+      }
+    ],
+    "bottom_performers": [
+      {
+        "post_id": "string",
+        "template_id": "string",
+        "engagement_rate": "number",
+        "reach": "number",
+        "insight_type": "string",
+        "kill_recommendation": "boolean"
+      }
+    ],
+    "recommendations": [
+      {
+        "category": "string",
+        "recommendation": "string",
+        "priority": "string",
+        "expected_impact": "string"
+      }
+    ],
+    "trend_analysis": {
+      "engagement_trend": "string",
+      "reach_trend": "string",
+      "best_posting_times": [
+        "string"
+      ],
+      "top_hashtags": [
+        "string"
+      ]
+    }
+  },
+  "example_response": {
+    "report_date": "sample string",
+    "summary_kpis": {
+      "total_reach": 0,
+      "avg_engagement_rate": 0,
+      "avg_save_rate": 0,
+      "avg_carousel_completion": 0,
+      "avg_virality_score": 0,
+      "total_posts_analyzed": 0
+    },
+    "top_performers": [
+      {
+        "post_id": "sample string",
+        "template_id": "sample string",
+        "engagement_rate": 0,
+        "reach": 0,
+        "insight_type": "sample string"
+      }
+    ],
+    "bottom_performers": [
+      {
+        "post_id": "sample string",
+        "template_id": "sample string",
+        "engagement_rate": 0,
+        "reach": 0,
+        "insight_type": "sample string",
+        "kill_recommendation": false
+      }
+    ],
+    "recommendations": [
+      {
+        "category": "sample string",
+        "recommendation": "sample string",
+        "priority": "sample string",
+        "expected_impact": "sample string"
+      }
+    ],
+    "trend_analysis": {
+      "engagement_trend": "sample string",
+      "reach_trend": "sample string",
+      "best_posting_times": [
+        "sample string"
+      ],
+      "top_hashtags": [
+        "sample string"
+      ]
+    }
+  },
+  "has_module_outputs": true,
+  "module_outputs_example": {
+    "artifact_files": [
+      {
+        "file_url": "https://example.com/file.pdf"
+      }
+    ]
+  }
+}

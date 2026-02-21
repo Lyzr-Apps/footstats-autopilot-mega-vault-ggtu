@@ -1,0 +1,78 @@
+{
+  "agent_name": "Content Pipeline Manager",
+  "agent_id": "6999a57b88f9f4bb6b8e2205",
+  "description": "Coordinates the full content generation pipeline \u2014 routes data to insight detection, story creation, and visual specification sub-agents, then aggregates a complete carousel package",
+  "agent_type": "json",
+  "accessor": "result",
+  "auto_generated": true,
+  "response_schema": {
+    "batch_id": "string",
+    "status": "string",
+    "pipeline_summary": "string",
+    "carousels": [
+      {
+        "insight_id": "string",
+        "insight_type": "string",
+        "headline": "string",
+        "virality_score": "number",
+        "slides": [
+          {
+            "slide_number": "number",
+            "slide_type": "string",
+            "headline": "string",
+            "body_text": "string",
+            "emphasis_text": "string",
+            "layout_type": "string",
+            "background": "string"
+          }
+        ],
+        "caption": "string",
+        "hashtags": [
+          "string"
+        ],
+        "template_id": "string"
+      }
+    ],
+    "total_carousels": "number",
+    "generated_at": "string"
+  },
+  "example_response": {
+    "batch_id": "sample string",
+    "status": "sample string",
+    "pipeline_summary": "sample string",
+    "carousels": [
+      {
+        "insight_id": "sample string",
+        "insight_type": "sample string",
+        "headline": "sample string",
+        "virality_score": 0,
+        "slides": [
+          {
+            "slide_number": 0,
+            "slide_type": "sample string",
+            "headline": "sample string",
+            "body_text": "sample string",
+            "emphasis_text": "sample string",
+            "layout_type": "sample string",
+            "background": "sample string"
+          }
+        ],
+        "caption": "sample string",
+        "hashtags": [
+          "sample string"
+        ],
+        "template_id": "sample string"
+      }
+    ],
+    "total_carousels": 0,
+    "generated_at": "sample string"
+  },
+  "has_module_outputs": true,
+  "module_outputs_example": {
+    "artifact_files": [
+      {
+        "file_url": "https://example.com/file.pdf"
+      }
+    ]
+  }
+}

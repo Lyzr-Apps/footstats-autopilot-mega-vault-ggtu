@@ -1,0 +1,96 @@
+{
+  "app_name": "FootStats Football Statistics Media Engine",
+  "created_at": "2026-02-21T12:31:00Z",
+  "agents": {
+    "data_insight_agent": {
+      "agent_id": "6999a55d7516db2737c61f30",
+      "name": "Data & Insight Agent",
+      "type": "sub_agent",
+      "provider": "perplexity",
+      "model": "sonar-pro",
+      "temperature": 0.2,
+      "top_p": 1,
+      "response_schema_file": "response_schemas/data_insight_agent_response.json"
+    },
+    "story_engine_agent": {
+      "agent_id": "6999a55e7516db2737c61f32",
+      "name": "Story Engine Agent",
+      "type": "sub_agent",
+      "provider": "openai",
+      "model": "gpt-4.1",
+      "temperature": 0.7,
+      "top_p": 0.95,
+      "response_schema_file": "response_schemas/story_engine_agent_response.json"
+    },
+    "visual_spec_agent": {
+      "agent_id": "6999a55e7516db2737c61f34",
+      "name": "Visual Spec Agent",
+      "type": "sub_agent",
+      "provider": "openai",
+      "model": "gpt-4.1",
+      "temperature": 0.4,
+      "top_p": 1,
+      "response_schema_file": "response_schemas/visual_spec_agent_response.json"
+    },
+    "content_pipeline_manager": {
+      "agent_id": "6999a57b88f9f4bb6b8e2205",
+      "name": "Content Pipeline Manager",
+      "type": "manager",
+      "provider": "openai",
+      "model": "gpt-4.1",
+      "temperature": 0.3,
+      "top_p": 1,
+      "managed_agents": [
+        "6999a55d7516db2737c61f30",
+        "6999a55e7516db2737c61f32",
+        "6999a55e7516db2737c61f34"
+      ],
+      "response_schema_file": "response_schemas/content_pipeline_manager_response.json"
+    },
+    "publication_agent": {
+      "agent_id": "6999a59f88f9f4bb6b8e2221",
+      "name": "Publication Agent",
+      "type": "independent",
+      "provider": "openai",
+      "model": "gpt-4.1",
+      "temperature": 0.2,
+      "top_p": 1,
+      "response_schema_file": "response_schemas/publication_agent_response.json"
+    },
+    "analytics_agent": {
+      "agent_id": "6999a59f0dd6924b84cc11ff",
+      "name": "Analytics Agent",
+      "type": "independent_scheduled",
+      "provider": "openai",
+      "model": "gpt-4.1",
+      "temperature": 0.3,
+      "top_p": 1,
+      "response_schema_file": "response_schemas/analytics_agent_response.json"
+    }
+  },
+  "schedules": {
+    "analytics_daily_report": {
+      "schedule_id": "6999a5b5399dfadeac37ed28",
+      "agent_id": "6999a59f0dd6924b84cc11ff",
+      "agent_name": "Analytics Agent",
+      "cron_expression": "0 8 * * *",
+      "timezone": "UTC",
+      "message": "Run daily analytics report: Pull Instagram post performance metrics for all published posts, compute KPIs (reach, engagement rate, save rate, carousel completion, virality score), identify top 10% and bottom 20% performing templates, and generate optimization recommendations.",
+      "is_active": true,
+      "next_run_time": "2026-02-22T08:00:00Z",
+      "max_retries": 3,
+      "retry_delay": 300
+    }
+  },
+  "agent_ids": [
+    "6999a55d7516db2737c61f30",
+    "6999a55e7516db2737c61f32",
+    "6999a55e7516db2737c61f34",
+    "6999a57b88f9f4bb6b8e2205",
+    "6999a59f88f9f4bb6b8e2221",
+    "6999a59f0dd6924b84cc11ff"
+  ],
+  "schedule_ids": [
+    "6999a5b5399dfadeac37ed28"
+  ]
+}

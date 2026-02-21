@@ -1,0 +1,48 @@
+{
+  "agent_name": "Visual Spec Agent",
+  "agent_id": "6999a55e7516db2737c61f34",
+  "description": "Produces structured JSON visual specifications for each carousel slide \u2014 layout positions, typography hierarchy, stat placements, emphasis patterns \u2014 based on template logic",
+  "agent_type": "json",
+  "accessor": "result",
+  "auto_generated": true,
+  "response_schema": {
+    "visual_specs": [
+      {
+        "insight_id": "string",
+        "template_id": "string",
+        "slides": [
+          {
+            "slide_number": "number",
+            "layout_type": "string",
+            "background": "string",
+            "typography": "string",
+            "stat_placement": "string",
+            "accent_elements": "string",
+            "brand_elements": "string"
+          }
+        ]
+      }
+    ],
+    "batch_id": "string"
+  },
+  "example_response": {
+    "visual_specs": [
+      {
+        "insight_id": "sample string",
+        "template_id": "sample string",
+        "slides": [
+          {
+            "slide_number": 0,
+            "layout_type": "sample string",
+            "background": "sample string",
+            "typography": "sample string",
+            "stat_placement": "sample string",
+            "accent_elements": "sample string",
+            "brand_elements": "sample string"
+          }
+        ]
+      }
+    ],
+    "batch_id": "sample string"
+  }
+}

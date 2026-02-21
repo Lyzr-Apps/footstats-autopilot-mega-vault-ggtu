@@ -1,0 +1,54 @@
+{
+  "agent_name": "Publication Agent",
+  "agent_id": "6999a59f88f9f4bb6b8e2221",
+  "description": "Receives approved carousel packages, handles Instagram Graph API integration \u2014 uploads images, schedules posts based on timezone and match timing, manages rate limits, logs API responses",
+  "agent_type": "json",
+  "accessor": "result",
+  "auto_generated": true,
+  "response_schema": {
+    "publish_status": "string",
+    "post_id": "string",
+    "scheduled_time": "string",
+    "platform": "string",
+    "account_name": "string",
+    "carousel_id": "string",
+    "slides_count": "number",
+    "caption_used": "string",
+    "hashtags_used": [
+      "string"
+    ],
+    "rate_limit_remaining": "number",
+    "api_response_code": "number",
+    "warnings": [
+      "string"
+    ],
+    "retry_recommendation": "string"
+  },
+  "example_response": {
+    "publish_status": "sample string",
+    "post_id": "sample string",
+    "scheduled_time": "sample string",
+    "platform": "sample string",
+    "account_name": "sample string",
+    "carousel_id": "sample string",
+    "slides_count": 0,
+    "caption_used": "sample string",
+    "hashtags_used": [
+      "sample string"
+    ],
+    "rate_limit_remaining": 0,
+    "api_response_code": 0,
+    "warnings": [
+      "sample string"
+    ],
+    "retry_recommendation": "sample string"
+  },
+  "has_module_outputs": true,
+  "module_outputs_example": {
+    "artifact_files": [
+      {
+        "file_url": "https://example.com/file.pdf"
+      }
+    ]
+  }
+}
